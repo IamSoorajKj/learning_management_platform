@@ -32,7 +32,7 @@ class Enrollment(models.Model):
         blank=True
     )
 
-  
+
     class Meta:
         ordering = ["-enrolled_at"]
         constraints = [
