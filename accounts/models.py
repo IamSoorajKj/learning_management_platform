@@ -64,6 +64,21 @@ def create_student_profile(sender,instance,created,**kwargs):
 
         StudentProfile.objects.create(user=instance)
 
+from django.core.mail import send_mail
+
+def email_send_after_signup(sender,instance,created,**kwargs):
+
+    if created and instance.role=="student":
+        
+        send_mail(
+            "Welcome to learning management system",
+            "you created account successfully",
+            "soorajkj3307@gmail",
+            ["soorajkj2@gmail.com"],
+        )
+
 post_save.connect(create_trainer_profile,sender=User)
+
+post_save.connect(email_send_after_signup,sender=User)
 
 post_save.connect(create_student_profile,sender=User)

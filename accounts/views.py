@@ -66,5 +66,6 @@ class StudentProfileRetrieveUpdateView(RetrieveUpdateAPIView):
   permission_classes=[permissions.IsAuthenticated]
 
   def get_object(self):
+    
     return StudentProfile.objects.get(user=self.request.user)
   
